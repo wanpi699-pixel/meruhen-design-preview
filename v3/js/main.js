@@ -24,4 +24,35 @@
       msg.classList.add('show');
     });
   }
+
+  const video = document.getElementById('heroVideo');
+  if (video) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desktop = window.matchMedia('(min-width: 760px)');
+    const applyHero = () => {
+      if (reduce.matches) {
+        video.pause();
+        video.removeAttribute('autoplay');
+        video.setAttribute('hidden', '');
+        return;
+      }
+      video.removeAttribute('hidden');
+      const want = desktop.matches ? 'videos/hero-pc.mp4' : 'videos/hero-sp.mp4';
+      const name = want.split('/').pop();
+      const current = (video.currentSrc || video.src || '').split('?')[0];
+      if (!current.endsWith(name) && (current || name !== 'hero-sp.mp4')) {
+        video.src = want;
+        video.load();
+      }
+      const play = () => video.play().catch(function () {});
+      if (video.readyState >= 2) play();
+      else video.addEventListener('canplay', play, { once: true });
+    };
+    applyHero();
+    if (typeof desktop.addEventListener === 'function') {
+      desktop.addEventListener('change', applyHero);
+      reduce.addEventListener('change', applyHero);
+    }
+  }
+
 })();
