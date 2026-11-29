@@ -80,9 +80,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero-photo video{z-index:1}
 .hero-photo::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(42,38,31,.38) 0%,rgba(42,38,31,.58) 55%,rgba(42,38,31,.76) 100%)}
 .hero-in{position:relative;z-index:3;padding:36px 0 80px}
-@media (prefers-reduced-motion: reduce){
-  .hero-photo video{display:none !important}
-}
 .hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.7);color:#fff;font-size:13px;font-weight:700;text-decoration:none}
 .pill::after{content:"";width:8px;height:8px;border-radius:50%;background:#b7d4a8}
